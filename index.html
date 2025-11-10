@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCraft 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+            background: #87CEEB;
+        }
+        #game-canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+        #ui {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            font-size: 16px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        #crosshair {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            z-index: 999;
+        }
+        #crosshair::before,
+        #crosshair::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+        }
+        #crosshair::before {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            transform: translateY(-50%);
+        }
+        #crosshair::after {
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            transform: translateX(-50%);
+        }
+        #instructions {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 2000;
+            cursor: pointer;
+        }
+        #instructions h1 {
+            margin-bottom: 20px;
+            font-size: 48px;
+            color: #4CAF50;
+        }
+        #instructions p {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+        #instructions .click-to-start {
+            margin-top: 30px;
+            font-size: 24px;
+            color: #FFD700;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        #block-selector {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+        .block-item {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .block-item:hover {
+            transform: scale(1.1);
+            border-color: white;
+        }
+        .block-item.selected {
+            border-color: #FFD700;
+            border-width: 4px;
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body>
+    <div id="instructions">
+        <h1>🎮 MINDCRAFT 3D</h1>
+        <p><strong>WASD</strong> - Move</p>
+        <p><strong>SPACE</strong> - Jump</p>
+        <p><strong>SHIFT</strong> - Sprint</p>
+        <p><strong>Left Click</strong> - Break Block</p>
+        <p><strong>Right Click</strong> - Place Block</p>
+        <p><strong>1-5</strong> - Select Block Type</p>
+        <p class="click-to-start">CLICK TO START</p>
+    </div>
+    <div id="ui">
+        <div>FPS: <span id="fps">60</span></div>
+        <div>Blocks: <span id="block-count">0</span></div>
+    </div>
+    <div id="crosshair"></div>
+    <div id="block-selector"></div>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
